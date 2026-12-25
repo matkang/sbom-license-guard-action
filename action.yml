@@ -1,5 +1,5 @@
 name: 'SBOM & SPDX License Compliance Guard'
-description: 'Scan npm, PyPI, Go and Cargo dependencies, classify SPDX licenses by risk tier, generate a CycloneDX 1.5 SBOM and SARIF 2.1.0, and fail CI on policy violations.'
+description: 'Scan npm, PyPI, Go and Cargo dependencies, classify SPDX licenses by risk, emit a CycloneDX 1.5 SBOM and SARIF, and fail CI on violations.'
 author: 'matkang'
 branding:
   icon: 'shield'
