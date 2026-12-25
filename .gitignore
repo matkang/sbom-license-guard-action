@@ -1,0 +1,6 @@
+node_modules/
+.github/workflows/
+*.log
+.DS_Store
+sbom.cdx.json
+license-guard.sarif

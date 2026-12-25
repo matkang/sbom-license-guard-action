@@ -1,0 +1,63 @@
+name: 'SBOM & SPDX License Compliance Guard'
+description: 'Scan npm, PyPI, Go and Cargo dependencies, classify SPDX licenses by risk tier, generate a CycloneDX 1.5 SBOM and SARIF 2.1.0, and fail CI on policy violations.'
+author: 'matkang'
+branding:
+  icon: 'shield'
+  color: 'blue'
+inputs:
+  path:
+    description: 'Repository directory (or a single manifest file) to scan for package-lock.json, package.json, requirements.txt, pyproject.toml, go.mod, Cargo.lock and Cargo.toml.'
+    required: false
+    default: '.'
+  fail-on-strong-copyleft:
+    description: 'Fail the job when a dependency uses a strong copyleft license such as GPL-2.0, GPL-3.0 or AGPL-3.0 (true/false).'
+    required: false
+    default: 'true'
+  fail-on-source-available:
+    description: 'Fail the job when a dependency uses a source-available or proprietary license such as SSPL-1.0, BUSL-1.1, Elastic-2.0 or UNLICENSED (true/false).'
+    required: false
+    default: 'false'
+  fail-on-unknown:
+    description: 'Fail the job when a dependency license is missing, unknown or not a recognised SPDX expression (true/false).'
+    required: false
+    default: 'false'
+  allow-licenses:
+    description: 'Optional comma- or newline-separated list of SPDX identifiers that are permitted. When set, any dependency whose license cannot be satisfied by this list fails, and listed licenses are exempt from the tier gates.'
+    required: false
+    default: ''
+  deny-licenses:
+    description: 'Optional comma- or newline-separated list of SPDX identifiers that always fail the job (deny wins over allow).'
+    required: false
+    default: ''
+  sbom-output:
+    description: 'File path for the CycloneDX 1.5 JSON SBOM. Set to "none" to disable.'
+    required: false
+    default: 'sbom.cdx.json'
+  sarif-output:
+    description: 'File path for the SARIF 2.1.0 report that can be uploaded to GitHub code scanning. Set to "none" to disable.'
+    required: false
+    default: 'license-guard.sarif'
+outputs:
+  passed:
+    description: 'true when no license policy violation was found, otherwise false.'
+  package-count:
+    description: 'Number of unique dependencies scanned.'
+  violation-count:
+    description: 'Number of dependencies that violate the configured policy.'
+  strong-copyleft-count:
+    description: 'Number of dependencies classified as strong copyleft.'
+  source-available-count:
+    description: 'Number of dependencies classified as source-available or proprietary.'
+  unknown-license-count:
+    description: 'Number of dependencies with a missing or unknown license.'
+  weak-copyleft-count:
+    description: 'Number of dependencies classified as weak copyleft.'
+  permissive-count:
+    description: 'Number of dependencies classified as permissive.'
+  sbom-file:
+    description: 'Path of the generated CycloneDX SBOM, relative to the workspace.'
+  sarif-file:
+    description: 'Path of the generated SARIF report, relative to the workspace.'
+runs:
+  using: 'node24'
+  main: 'dist/action.cjs'

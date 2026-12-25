@@ -1,0 +1,15 @@
+{
+  "name": "sbom-license-guard-action",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GitHub Action: scan npm, PyPI, Go and Cargo dependencies, classify SPDX licenses, emit a CycloneDX 1.5 SBOM and SARIF 2.1.0, and enforce license policy.",
+  "main": "dist/action.cjs",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "npm run build && node --test tests/*.test.mjs"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}
